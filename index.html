@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polymarket Discussion Hub</title>
+  <meta name="description" content="Polymarket 예측 시장 토론 플랫폼 - 거래량 100K 이상 마켓 토론">
+  <meta property="og:title" content="Polymarket Discussion Hub">
+  <meta property="og:description" content="Polymarket 예측 시장 토론 플랫폼">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(180deg, #0a0a0f 0%, #12121f 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1a1a2e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d3d5c;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5a5a8a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.5); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(90deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      font-size: 28px;
+      color: #6366f1;
+      text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+    }
+
+    .logo-text {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-subtext {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #6b7280;
+      letter-spacing: 3px;
+      border-left: 1px solid #3d3d5c;
+      padding-left: 16px;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 16px;
+    }
+
+    .stat-badge {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stat-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    /* Main Layout */
+    .main {
+      display: flex;
+      max-width: 1600px;
+      margin: 0 auto;
+      min-height: calc(100vh - 140px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 420px;
+      border-right: 1px solid rgba(99, 102, 241, 0.1);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .filter-section {
+      padding: 16px;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #1a1a2e;
+      border: 1px solid #3d3d5c;
+      border-radius: 8px;
+      color: #e0e0e0;
+      font-size: 14px;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      border-color: #6366f1;
+    }
+
+    .sort-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sort-btn {
+      flex: 1;
+      padding: 8px 12px;
+      background: transparent;
+      border: 1px solid #3d3d5c;
+      border-radius: 6px;
+      color: #6b7280;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .sort-btn:hover {
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    .sort-btn.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: #6366f1;
+      color: #6366f1;
+    }
+
+    .market-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .market-card {
+      background: #16162a;
+      border: 1px solid rgba(99, 102, 241, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      animation: fadeIn 0.4s ease-out forwards;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .market-card:hover {
+      transform: translateX(8px);
+      background: linear-gradient(135deg, #1e1e3f 0%, #2a2a4a 100%);
+    }
+
+    .market-card.selected {
+      background: linear-gradient(135deg, #1e1e3f 0%, #2a2a4a 100%);
+      border-color: #6366f1;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .market-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .market-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .market-volume {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: #6b7280;
+      background: rgba(99, 102, 241, 0.1);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .market-question {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e0e0e0;
+      margin-bottom: 12px;
+    }
+
+    .market-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .market-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .market-comments {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    /* Discussion Panel */
+    .discussion-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .market-detail {
+      padding: 24px;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .market-detail-header {
+      display: flex;
+      gap: 20px;
+    }
+
+    .market-detail-image {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .market-detail-info {
+      flex: 1;
+    }
+
+    .market-detail-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .market-detail-stats {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .detail-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-stat-label {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .detail-stat-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .polymarket-link {
+      display: inline-block;
+      color: #6366f1;
+      font-size: 13px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .polymarket-link:hover {
+      opacity: 0.8;
+    }
+
+    .market-description {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(99, 102, 241, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .description-title {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .description-text {
+      font-size: 14px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    /* Discussion Section */
+    .discussion-section {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .discussion-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .comment-count {
+      font-size: 14px;
+      color: #6b7280;
+      font-weight: 400;
+    }
+
+    .comment-input-section {
+      margin-bottom: 24px;
+    }
+
+    .comment-input {
+      width: 100%;
+      padding: 16px;
+      background: #1a1a2e;
+      border: 1px solid #3d3d5c;
+      border-radius: 12px;
+      color: #e0e0e0;
+      font-size: 14px;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      resize: vertical;
+      margin-bottom: 12px;
+      line-height: 1.5;
+      min-height: 80px;
+    }
+
+    .comment-input:focus {
+      border-color: #6366f1;
+    }
+
+    .submit-btn {
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .comments-container {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .comment-card {
+      display: flex;
+      gap: 16px;
+      background: #16162a;
+      border: 1px solid rgba(99, 102, 241, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      animation: fadeIn 0.3s ease-out forwards;
+      opacity: 0;
+    }
+
+    .comment-votes {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vote-btn {
+      background: transparent;
+      border: none;
+      color: #6b7280;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .vote-btn:hover {
+      color: #6366f1;
+      transform: scale(1.2);
+    }
+
+    .vote-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6366f1;
+    }
+
+    .comment-content {
+      flex: 1;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e0e0e0;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .comment-time {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .no-comments {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+
+    .no-comments-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Placeholder */
+    .placeholder {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .placeholder-content {
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .placeholder-icon {
+      font-size: 64px;
+      color: #3d3d5c;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .placeholder-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #e0e0e0;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-text {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.6;
+    }
+
+    /* Loading */
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #3d3d5c;
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    .loading-text {
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    /* Error */
+    .error-container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .error-icon {
+      font-size: 48px;
+      color: #ef4444;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .error-text {
+      color: #ef4444;
+      margin-bottom: 16px;
+    }
+
+    .retry-btn {
+      padding: 10px 20px;
+      background: #ef4444;
+      border: none;
+      border-radius: 8px;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .retry-btn:hover {
+      background: #dc2626;
+    }
+
+    /* Empty */
+    .empty-container {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .footer-link {
+      color: #6366f1;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        max-height: 50vh;
+      }
+      .logo-subtext {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-stats {
+        display: none;
+      }
+      .market-detail-header {
+        flex-direction: column;
+      }
+      .market-detail-image {
+        width: 60px;
+        height: 60px;
+      }
+      .header {
+        padding: 12px 16px;
+      }
+      .logo-text {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">POLYMARKET</span>
+        </div>
+        <span class="logo-subtext">DISCUSSION HUB</span>
+      </div>
+      <div class="header-stats">
+        <div class="stat-badge">
+          <span class="stat-label">활성 마켓</span>
+          <span class="stat-value" id="market-count">0</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-label">최소 거래량</span>
+          <span class="stat-value">$100K+</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar">
+      <div class="filter-section">
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 마켓 검색...">
+        <div class="sort-buttons">
+          <button class="sort-btn active" data-sort="volume">거래량순</button>
+          <button class="sort-btn" data-sort="price">확률순</button>
+          <button class="sort-btn" data-sort="date">최신순</button>
+        </div>
+      </div>
+      <div class="market-list" id="market-list">
+        <div class="loading-container">
+          <div class="loading-spinner"></div>
+          <p class="loading-text">마켓 데이터 로딩 중...</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="discussion-panel" id="discussion-panel">
+      <div class="placeholder">
+        <div class="placeholder-content">
+          <span class="placeholder-icon">◈</span>
+          <h3 class="placeholder-title">마켓을 선택하세요</h3>
+          <p class="placeholder-text">
+            왼쪽 목록에서 토론하고 싶은 마켓을 선택해주세요.<br>
+            거래량 100K 이상의 활성 마켓만 표시됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <a href="https://polymarket.com" target="_blank" rel="noopener noreferrer" class="footer-link">Polymarket</a> Gamma API • 실시간 예측 시장 데이터</p>
+  </footer>
+
+  <script>
+    const VOLUME_THRESHOLD = 100000;
+    let markets = [];
+    let selectedMarket = null;
+    let discussions = {};
+    let currentSort = 'volume';
+    let searchTerm = '';
+
+    // Storage helpers (localStorage fallback)
+    const storage = {
+      async get(key) {
+        try {
+          const value = localStorage.getItem(key);
+          return value ? { value } : null;
+        } catch {
+          return null;
+        }
+      },
+      async set(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          return { key, value };
+        } catch {
+          return null;
+        }
+      }
+    };
+
+    // Format helpers
+    function formatVolume(vol) {
+      const n = parseFloat(vol || 0);
+      if (n >= 1000000) return `$${(n / 1000000).toFixed(1)}M`;
+      if (n >= 1000) return `$${(n / 1000).toFixed(0)}K`;
+      return `$${n.toFixed(0)}`;
+    }
+
+    function formatDate(dateStr) {
+      return new Date(dateStr).toLocaleDateString('ko-KR', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function getOutcomePrice(market) {
+      try {
+        const prices = JSON.parse(market.outcomePrices || '[]');
+        return prices[0] ? (parseFloat(prices[0]) * 100).toFixed(1) : '—';
+      } catch {
+        return '—';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Fetch markets from Polymarket API
+    async function fetchMarkets() {
+      const listEl = document.getElementById('market-list');
+      listEl.innerHTML = `
+        <div class="loading-container">
+          <div class="loading-spinner"></div>
+          <p class="loading-text">마켓 데이터 로딩 중...</p>
+        </div>
+      `;
+
+      try {
+        const allMarkets = [];
+        let offset = 0;
+        const limit = 100;
+        let hasMore = true;
+
+        while (hasMore && offset < 1000) {
+          const response = await fetch(
+            `https://gamma-api.polymarket.com/markets?closed=false&limit=${limit}&offset=${offset}`
+          );
+          if (!response.ok) throw new Error('API 요청 실패');
+          const data = await response.json();
+
+          if (data.length === 0) {
+            hasMore = false;
+          } else {
+            const filtered = data.filter(m => parseFloat(m.volume || 0) >= VOLUME_THRESHOLD);
+            allMarkets.push(...filtered);
+            offset += limit;
+            if (data.length < limit) hasMore = false;
+          }
+        }
+
+        markets = allMarkets;
+        document.getElementById('market-count').textContent = markets.length;
+        renderMarkets();
+      } catch (err) {
+        listEl.innerHTML = `
+          <div class="error-container">
+            <span class="error-icon">⚠</span>
+            <p class="error-text">${escapeHtml(err.message)}</p>
+            <button class="retry-btn" onclick="fetchMarkets()">다시 시도</button>
+          </div>
+        `;
+      }
+    }
+
+    // Render market list
+    function renderMarkets() {
+      const listEl = document.getElementById('market-list');
+      
+      let filtered = markets.filter(m => 
+        m.question?.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+
+      filtered.sort((a, b) => {
+        if (currentSort === 'volume') return parseFloat(b.volume) - parseFloat(a.volume);
+        if (currentSort === 'price') {
+          const priceA = parseFloat(JSON.parse(a.outcomePrices || '[0]')[0] || 0);
+          const priceB = parseFloat(JSON.parse(b.outcomePrices || '[0]')[0] || 0);
+          return priceB - priceA;
+        }
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-container">
+            <span class="empty-icon">📭</span>
+            <p>${searchTerm ? '검색 결과가 없습니다' : '거래량 100K 이상의 마켓이 없습니다'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((market, idx) => `
+        <div class="market-card ${selectedMarket?.id === market.id ? 'selected' : ''}" 
+             data-id="${market.id}" 
+             style="animation-delay: ${idx * 0.03}s">
+          <div class="market-header">
+            <span class="market-price">${getOutcomePrice(market)}%</span>
+            <span class="market-volume">${formatVolume(market.volume)}</span>
+          </div>
+          <p class="market-question">${escapeHtml(market.question || 'No question')}</p>
+          <div class="market-meta">
+            ${market.image ? `<img src="${escapeHtml(market.image)}" alt="" class="market-thumb" onerror="this.style.display='none'">` : ''}
+            <span class="market-comments">💬 ${discussions[market.id]?.length || 0}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Add click handlers
+      listEl.querySelectorAll('.market-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const market = markets.find(m => m.id === card.dataset.id);
+          if (market) selectMarket(market);
+        });
+      });
+    }
+
+    // Load discussions for a market
+    async function loadDiscussions(marketId) {
+      try {
+        const stored = await storage.get(`discussions:${marketId}`);
+        if (stored) {
+          discussions[marketId] = JSON.parse(stored.value);
+        } else {
+          discussions[marketId] = [];
+        }
+      } catch {
+        discussions[marketId] = [];
+      }
+    }
+
+    // Save discussions
+    async function saveDiscussions(marketId, comments) {
+      try {
+        await storage.set(`discussions:${marketId}`, JSON.stringify(comments));
+      } catch (err) {
+        console.error('저장 실패:', err);
+      }
+    }
+
+    // Select a market
+    async function selectMarket(market) {
+      selectedMarket = market;
+      
+      if (!discussions[market.id]) {
+        await loadDiscussions(market.id);
+      }
+
+      renderMarkets();
+      renderDiscussion();
+    }
+
+    // Render discussion panel
+    function renderDiscussion() {
+      const panel = document.getElementById('discussion-panel');
+      
+      if (!selectedMarket) {
+        panel.innerHTML = `
+          <div class="placeholder">
+            <div class="placeholder-content">
+              <span class="placeholder-icon">◈</span>
+              <h3 class="placeholder-title">마켓을 선택하세요</h3>
+              <p class="placeholder-text">
+                왼쪽 목록에서 토론하고 싶은 마켓을 선택해주세요.<br>
+                거래량 100K 이상의 활성 마켓만 표시됩니다.
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const comments = discussions[selectedMarket.id] || [];
+      const sortedComments = [...comments].sort((a, b) => b.votes - a.votes);
+
+      panel.innerHTML = `
+        <div class="market-detail">
+          <div class="market-detail-header">
+            ${selectedMarket.image ? `<img src="${escapeHtml(selectedMarket.image)}" alt="" class="market-detail-image" onerror="this.style.display='none'">` : ''}
+            <div class="market-detail-info">
+              <h2 class="market-detail-title">${escapeHtml(selectedMarket.question)}</h2>
+              <div class="market-detail-stats">
+                <div class="detail-stat">
+                  <span class="detail-stat-label">현재 확률</span>
+                  <span class="detail-stat-value">${getOutcomePrice(selectedMarket)}%</span>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">총 거래량</span>
+                  <span class="detail-stat-value">${formatVolume(selectedMarket.volume)}</span>
+                </div>
+                <div class="detail-stat">
+                  <span class="detail-stat-label">24h 거래량</span>
+                  <span class="detail-stat-value">${formatVolume(selectedMarket.volume24hr || 0)}</span>
+                </div>
+              </div>
+              <a href="https://polymarket.com/event/${escapeHtml(selectedMarket.slug || '')}" target="_blank" rel="noopener noreferrer" class="polymarket-link">
+                Polymarket에서 보기 →
+              </a>
+            </div>
+          </div>
+          ${selectedMarket.description ? `
+            <div class="market-description">
+              <h4 class="description-title">마켓 설명</h4>
+              <p class="description-text">${escapeHtml(selectedMarket.description)}</p>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="discussion-section">
+          <h3 class="discussion-title">
+            <span>💬</span>
+            토론 <span class="comment-count">(${comments.length})</span>
+          </h3>
+
+          <div class="comment-input-section">
+            <textarea class="comment-input" id="comment-input" placeholder="이 마켓에 대한 의견을 공유해주세요..." rows="3"></textarea>
+            <button class="submit-btn" id="submit-btn" disabled>의견 등록</button>
+          </div>
+
+          <div class="comments-container">
+            ${comments.length === 0 ? `
+              <div class="no-comments">
+                <span class="no-comments-icon">🗨️</span>
+                <p>아직 의견이 없습니다. 첫 번째로 의견을 남겨보세요!</p>
+              </div>
+            ` : sortedComments.map((comment, idx) => `
+              <div class="comment-card" style="animation-delay: ${idx * 0.05}s">
+                <div class="comment-votes">
+                  <button class="vote-btn" data-id="${comment.id}" data-delta="1">▲</button>
+                  <span class="vote-count">${comment.votes}</span>
+                  <button class="vote-btn" data-id="${comment.id}" data-delta="-1">▼</button>
+                </div>
+                <div class="comment-content">
+                  <p class="comment-text">${escapeHtml(comment.text)}</p>
+                  <span class="comment-time">${formatDate(comment.timestamp)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Input handlers
+      const input = document.getElementById('comment-input');
+      const submitBtn = document.getElementById('submit-btn');
+
+      input.addEventListener('input', () => {
+        submitBtn.disabled = !input.value.trim();
+      });
+
+      submitBtn.addEventListener('click', async () => {
+        const text = input.value.trim();
+        if (!text || !selectedMarket) return;
+
+        const comment = {
+          id: Date.now().toString(),
+          text,
+          timestamp: new Date().toISOString(),
+          votes: 0
+        };
+
+        if (!discussions[selectedMarket.id]) {
+          discussions[selectedMarket.id] = [];
+        }
+        discussions[selectedMarket.id].push(comment);
+        await saveDiscussions(selectedMarket.id, discussions[selectedMarket.id]);
+        
+        renderDiscussion();
+        renderMarkets();
+      });
+
+      // Vote handlers
+      panel.querySelectorAll('.vote-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const commentId = btn.dataset.id;
+          const delta = parseInt(btn.dataset.delta);
+          
+          const comments = discussions[selectedMarket.id];
+          const comment = comments.find(c => c.id === commentId);
+          if (comment) {
+            comment.votes += delta;
+            await saveDiscussions(selectedMarket.id, comments);
+            renderDiscussion();
+          }
+        });
+      });
+    }
+
+    // Sort button handlers
+    document.querySelectorAll('.sort-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSort = btn.dataset.sort;
+        renderMarkets();
+      });
+    });
+
+    // Search handler
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderMarkets();
+    });
+
+    // Initialize
+    fetchMarkets();
+  </script>
+</body>
+</html>
